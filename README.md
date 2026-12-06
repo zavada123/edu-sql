@@ -6,14 +6,24 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/zavada123/edu-sql/actions/workflows/pages.yml"><img alt="Build and deploy" src="https://github.com/zavada123/edu-sql/actions/workflows/pages.yml/badge.svg?branch=main"></a>
+  <a href="https://zavada123.github.io/edu-sql/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-2ea44f?logo=githubpages&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black">
+  <img alt="SQLite in WASM" src="https://img.shields.io/badge/SQLite-sql.js-003b57?logo=sqlite&logoColor=white">
+</p>
+
+<p align="center">
   <a href="https://zavada123.github.io/edu-sql/"><b>Live demo</b></a> ·
+  <a href="https://eduprostir.com/sql"><b>On EduProstir</b></a> ·
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#writing-a-case">Writing a case</a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="edu-sql: the case dossier with the robot guide, the query terminal and the result panel" width="800">
+  <a href="https://zavada123.github.io/edu-sql/"><img src="docs/screenshot.png" alt="edu-sql: the case dossier with the robot guide, the query terminal and the result panel" width="800"></a>
 </p>
 
 ## Why
