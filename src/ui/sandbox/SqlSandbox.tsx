@@ -271,6 +271,8 @@ export const SqlSandbox = ({ createWorker, initial, shared, onChange, onNewDatab
   )
 
   const runAll = () => void runSql(queries, 1, true)
+  /** The queries of a new database of this kind: «Скинути» puts them back. */
+  const startQueries = templateById(template)?.starter ?? starterFor(schema)
   const runSelected = () => {
     const sel = selection.current?.() ?? { text: "", line: 1 }
     if (sel.text.trim() === "") {
@@ -582,6 +584,15 @@ export const SqlSandbox = ({ createWorker, initial, shared, onChange, onNewDatab
                       </button>
                       <button type="button" className="edu-sql-btn edu-sql-btn-ghost" onClick={runSelected} disabled={busy || !client} title="Ctrl + Shift + Enter">
                         Виконати виділене
+                      </button>
+                      <button
+                        type="button"
+                        className="edu-sql-btn edu-sql-btn-ghost"
+                        onClick={() => setQueries(startQueries)}
+                        disabled={queries === startQueries}
+                        title="Повернути початкові запити. База даних не зміниться."
+                      >
+                        <span aria-hidden="true">↺</span> Скинути
                       </button>
                       <span className="edu-sql-term-hint">{busy ? "Виконую…" : <RichText text="[k]Ctrl+Enter[/k]" />}</span>
                     </>
