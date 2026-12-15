@@ -95,7 +95,9 @@ export const SqlDetective = ({ case: c, initialProgress, onChange, onStepSolved,
   const baseTables = useMemo(() => (building && base ? describeTables(base, c.tables) : c.tables), [building, base, c.tables])
   const tables = live ?? baseTables
   const solved = step !== undefined && progress.solved.includes(step.id)
-  const query = step ? (progress.drafts[step.id] ?? (step.kind === "lesson" ? step.example : step.kind === "answer" ? "" : step.starter)) : ""
+  /** The text of the editor at the start of the step: «Скинути» puts it back. */
+  const startQuery = step ? (step.kind === "lesson" ? step.example : step.kind === "answer" ? "" : step.starter) : ""
+  const query = step ? (progress.drafts[step.id] ?? startQuery) : ""
   const hintsShown = step ? (progress.hintsUsed[step.id] ?? 0) : 0
 
   const update = (next: Progress) => {
@@ -322,6 +324,11 @@ export const SqlDetective = ({ case: c, initialProgress, onChange, onStepSolved,
                   <button type="button" className="edu-sql-btn edu-sql-btn-run" onClick={run} disabled={!base}>
                     <span aria-hidden="true">▶</span> Виконати
                   </button>
+                  {startQuery !== "" && (
+                    <button type="button" className="edu-sql-btn edu-sql-btn-ghost" onClick={() => setQuery(startQuery)} disabled={query === startQuery} title="Повернути початковий запит">
+                      <span aria-hidden="true">↺</span> Скинути
+                    </button>
+                  )}
                   <button type="button" className="edu-sql-btn edu-sql-btn-ghost" onClick={() => setQuery("")} disabled={query === ""}>
                     Очистити
                   </button>
